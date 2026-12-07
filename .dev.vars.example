@@ -1,0 +1,4 @@
+# Copy to .dev.vars (never committed). Local API address: http://127.0.0.1:8080 (not localhost).
+API_BASE_URL=
+INTERNAL_KEY=
+SITE_URL=
