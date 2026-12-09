@@ -1,5 +1,5 @@
 {
-  "name": "@townnext/admin",
+  "name": "townnext-admin-web",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -8,18 +8,32 @@
     "build:worker": "opennextjs-cloudflare build",
     "typecheck": "next typegen && tsc --noEmit",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "1.20.20",
-    "@townnext/shared": "0.0.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
     "@tailwindcss/postcss": "4.3.5",
     "tailwindcss": "4.3.5",
     "wrangler": "4.171.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

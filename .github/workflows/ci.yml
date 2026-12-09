@@ -1,0 +1,43 @@
+# Checks on every push and pull request (S1-01 §4.4, S1-01b).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: No env files in git
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Fail on a committed .env or .dev.vars file
+        run: |
+          found=$(git ls-files | grep -E '(^|/)(\.env|\.dev\.vars)(\..*)?$' | grep -vE '(^|/)(\.env|\.dev\.vars)\.example$' || true)
+          if [ -n "$found" ]; then
+            while IFS= read -r file; do
+              echo "::error file=$file::$file must not be committed (it may hold secrets)"
+            done <<< "$found"
+            exit 1
+          fi
+
+  web:
+    name: Web
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      # Runs `next build` and then the OpenNext Worker build.
+      - run: npm run build:worker

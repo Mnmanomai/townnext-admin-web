@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: { unoptimized: true },
-  transpilePackages: ["@townnext/shared"],
+  transpilePackages: ["@/lib/shared"],
   agentRules: false, // stop `next dev` writing AGENTS.md
 };
 

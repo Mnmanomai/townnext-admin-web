@@ -1,6 +1,6 @@
 // Server only: the browser never calls the Go API (S1-00 §3).
-import type { Lang } from "@townnext/shared";
-import { createApiRequest, serverEnv } from "@townnext/shared/server";
+import type { Lang } from "@/lib/shared";
+import { createApiRequest, serverEnv } from "@/lib/shared/server";
 import { headers } from "next/headers";
 import { cache } from "react";
 

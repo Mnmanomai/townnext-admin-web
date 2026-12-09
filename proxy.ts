@@ -1,5 +1,5 @@
 // Keep this small: language redirect and headers only (S1-00 §3, D-082).
-import { pickLang } from "@townnext/shared";
+import { pickLang } from "@/lib/shared";
 import { NextResponse, type NextRequest } from "next/server";
 
 export function proxy(request: NextRequest) {

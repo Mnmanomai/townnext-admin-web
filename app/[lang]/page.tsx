@@ -1,4 +1,4 @@
-import { isLang } from "@townnext/shared";
+import { isLang } from "@/lib/shared";
 import { notFound } from "next/navigation";
 import { t } from "@/lib/i18n";
 

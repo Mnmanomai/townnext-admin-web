@@ -1,4 +1,4 @@
-import { isLang } from "@townnext/shared";
+import { isLang } from "@/lib/shared";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";

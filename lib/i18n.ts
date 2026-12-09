@@ -1,4 +1,4 @@
-import { createT } from "@townnext/shared";
+import { createT } from "@/lib/shared";
 import en from "@/messages/en.json";
 import th from "@/messages/th.json";
 
