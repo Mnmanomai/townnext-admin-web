@@ -9,6 +9,7 @@ import {
   Menu,
   Settings,
   Shapes,
+  TrainFront,
   ShieldCheck,
   UserCheck,
   UserRound,
@@ -30,6 +31,7 @@ const icons = {
   MapPin,
   Building2,
   Shapes,
+  TrainFront,
   FileQuestion,
 };
 export type NavItem = { href: string; label: string; icon: keyof typeof icons; badge?: number };

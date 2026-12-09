@@ -24,15 +24,20 @@ export default async function ConsoleLayout({
     items.push({ href: `/${lang}/agents`, label: t(lang, "nav.agents"), icon: "Users" });
   if (can("AD-02"))
     items.push({ href: `/${lang}/pending`, label: t(lang, "nav.pending"), icon: "UserCheck" });
-  items.push({ href: `/${lang}/locations`, label: t(lang, "nav.locations"), icon: "MapPin" });
-  items.push({ href: `/${lang}/projects`, label: t(lang, "nav.projects"), icon: "Building2" });
-  items.push({
-    href: `/${lang}/project-requests`,
-    label: t(lang, "nav.project_requests"),
-    icon: "FileQuestion",
-  });
-  items.push({ href: `/${lang}/catalog`, label: t(lang, "nav.catalog"), icon: "Shapes" });
-  // Master data pages (AD-05, AD-06, AD-07, AD-16) are added with S1-07.
+  if (can("AD-05"))
+    items.push({ href: `/${lang}/locations`, label: t(lang, "nav.locations"), icon: "MapPin" });
+  if (can("AD-07"))
+    items.push({ href: `/${lang}/projects`, label: t(lang, "nav.projects"), icon: "Building2" });
+  if (can("AD-16"))
+    items.push({
+      href: `/${lang}/project-requests`,
+      label: t(lang, "nav.project_requests"),
+      icon: "FileQuestion",
+    });
+  if (can("AD-06"))
+    items.push({ href: `/${lang}/facilities`, label: t(lang, "nav.facilities"), icon: "Shapes" });
+  if (can("AD-17"))
+    items.push({ href: `/${lang}/transit`, label: t(lang, "nav.transit"), icon: "TrainFront" });
   if (can("AD-03"))
     items.push({ href: `/${lang}/settings`, label: t(lang, "nav.settings"), icon: "Settings" });
   if (can("AD-20"))
