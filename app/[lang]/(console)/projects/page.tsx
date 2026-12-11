@@ -100,7 +100,7 @@ export default async function ProjectsPage({
             <input type="checkbox" name="dev" value="1" defaultChecked={sp.dev === "1"} />
             {t(lang, "prj.unverified")}
           </label>
-          <button className="h-9 rounded-md bg-zinc-900 px-4 text-sm font-medium text-white">
+          <button className="h-9 rounded-md bg-brand px-4 text-sm font-medium text-white hover:bg-brand-strong">
             {t(lang, "common.search")}
           </button>
         </form>

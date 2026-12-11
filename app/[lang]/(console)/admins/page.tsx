@@ -83,7 +83,7 @@ export default async function AdminsPage({
             className={cx(
               "-mb-px border-b-2 px-3 py-2 text-sm",
               tab === k
-                ? "border-zinc-900 font-medium"
+                ? "border-brand font-medium"
                 : "border-transparent text-zinc-500 hover:text-zinc-900",
             )}
           >
@@ -256,7 +256,7 @@ function RolesTab({ lang, sp, roles }: { lang: Lang; sp: SP; roles: Roles }) {
               href={`${base}&role=${r.id}`}
               className={cx(
                 "block rounded-lg border bg-white p-3 hover:border-zinc-300",
-                String(r.id) === sp.role ? "border-zinc-900" : "border-zinc-200",
+                String(r.id) === sp.role ? "border-brand" : "border-zinc-200",
               )}
             >
               <div className="flex items-center justify-between gap-2">

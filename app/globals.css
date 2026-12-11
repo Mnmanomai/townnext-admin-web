@@ -1,1 +1,52 @@
 @import "tailwindcss";
+
+/*
+ * Admin console theme: the Stripe dashboard look (D-093), same tokens as the agent console.
+ * The grey scale of the console classes (zinc-*) is mapped to Stripe's blue-grey, and the status
+ * colours to the soft Stripe badge tones, so every page follows the theme without class changes.
+ * Figma variables use the same values.
+ */
+@theme {
+  --color-brand: #635bff;
+  --color-brand-strong: #4f46e5;
+  --color-brand-soft: #f3f2ff;
+
+  --color-zinc-50: #f6f9fc;
+  --color-zinc-100: #eef2f6;
+  --color-zinc-200: #e3e8ee;
+  --color-zinc-300: #c1c9d2;
+  --color-zinc-400: #8792a2;
+  --color-zinc-500: #697386;
+  --color-zinc-600: #425466;
+  --color-zinc-700: #3c4257;
+  --color-zinc-800: #1a3350;
+  --color-zinc-900: #0a2540;
+
+  --color-red-50: #fff0f1;
+  --color-red-200: #ffc4c9;
+  --color-red-500: #b3093c;
+  --color-red-600: #b3093c;
+  --color-red-700: #8f0730;
+  --color-red-900: #5c041f;
+  --color-amber-50: #fdf3dc;
+  --color-amber-100: #f9e6b8;
+  --color-amber-200: #f1d79b;
+  --color-amber-700: #983705;
+  --color-amber-800: #7d2d04;
+  --color-amber-900: #5c2103;
+  --color-emerald-50: #e6f7e5;
+  --color-emerald-200: #b6e4b3;
+  --color-emerald-800: #0e6245;
+  --color-blue-50: #f3f2ff;
+  --color-blue-200: #d6d3ff;
+  --color-blue-700: #4f46e5;
+  --color-blue-900: #2f2a8f;
+
+  --radius-md: 6px;
+  --shadow-float: 0 8px 24px rgb(10 37 64 / 0.12), 0 1px 3px rgb(10 37 64 / 0.08);
+}
+
+body {
+  background: #fff;
+  color: var(--color-zinc-600);
+}

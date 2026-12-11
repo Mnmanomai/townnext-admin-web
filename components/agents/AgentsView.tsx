@@ -184,7 +184,7 @@ export async function AgentsView({
               <option value="standalone">{t(lang, "kind.standalone")}</option>
               <option value="company">{t(lang, "kind.company")}</option>
             </select>
-            <button className="h-9 rounded-md bg-zinc-900 px-4 text-sm font-medium text-white">
+            <button className="h-9 rounded-md bg-brand px-4 text-sm font-medium text-white hover:bg-brand-strong">
               {t(lang, "common.search")}
             </button>
           </form>
@@ -452,7 +452,7 @@ async function AgentPanel({
             className={cx(
               "-mb-px border-b-2 px-3 py-2 text-sm",
               tab === k
-                ? "border-zinc-900 font-medium"
+                ? "border-brand font-medium"
                 : "border-transparent text-zinc-500 hover:text-zinc-900",
             )}
           >
