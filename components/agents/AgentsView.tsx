@@ -2,6 +2,7 @@ import type { Lang } from "@/lib/shared";
 import { X } from "lucide-react";
 import Link from "next/link";
 import { ActionDialog } from "@/components/ActionDialog";
+import { AddAgent } from "@/components/agents/AddAgent";
 import { ContactReveal } from "@/components/ContactReveal";
 import {
   Badge,
@@ -57,6 +58,7 @@ const errTexts = (lang: Lang) => ({
   reason_length: t(lang, "err.reason_length"),
   required: t(lang, "err.required"),
   invalid_email: t(lang, "err.invalid_email"),
+  name_length: t(lang, "err.name_length"),
   invalid_thai_mobile: t(lang, "err.invalid_thai_mobile"),
   invalid_channel: t(lang, "err.invalid_channel"),
 });
@@ -126,6 +128,26 @@ export async function AgentsView({
         <PageHeader
           title={t(lang, mode === "all" ? "agents.title" : "agents.pending.title")}
           sub={mode === "pending" ? t(lang, "agents.pending.sub") : undefined}
+          actions={
+            mode === "all" && level(me, "AD-01") === "write" ? (
+              <AddAgent
+                lang={lang}
+                errText={errText}
+                tx={{
+                  add: t(lang, "agents.create"),
+                  name: t(lang, "agents.create.name"),
+                  phone: t(lang, "agents.create.phone"),
+                  email: t(lang, "agents.create.email"),
+                  hint: t(lang, "agents.create.hint"),
+                  done: t(lang, "agents.create.done"),
+                  smsFailed: t(lang, "agents.create.smsFailed"),
+                  cancel: t(lang, "common.cancel"),
+                  save: t(lang, "common.save"),
+                  close: t(lang, "common.close"),
+                }}
+              />
+            ) : undefined
+          }
         />
         {mode === "all" && (
           <form className="mb-4 flex flex-wrap items-end gap-2" action={base}>

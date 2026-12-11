@@ -277,5 +277,13 @@
   "tr.title": "Transit stations",
   "tr.sub": "Nearby listings are recalculated after each change (2 km)",
   "tr.empty": "No stations yet. Import them with tool import-stations.",
-  "tr.add_station": "Add station"
+  "tr.add_station": "Add station",
+  "agents.create": "Create agent",
+  "agents.create.name": "Full name",
+  "agents.create.phone": "Mobile number",
+  "agents.create.email": "Email (optional)",
+  "agents.create.hint": "The agent gets a generated password by SMS and must change it at the first sign-in. The account is active at once.",
+  "agents.create.done": "Agent created. The password was sent to the agent by SMS.",
+  "agents.create.smsFailed": "Agent created, but the SMS could not be sent. Open the agent and use Reset password to send a new one.",
+  "err.name_length": "2–100 characters"
 }

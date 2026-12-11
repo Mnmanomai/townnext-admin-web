@@ -159,6 +159,17 @@ export async function createAdminAction(_: FormState, fd: FormData): Promise<For
   });
 }
 
+/** Create agent (UC-002, D-095): the password goes to the agent by SMS; the admin never sees it. */
+export async function createAgentAction(_: FormState, fd: FormData): Promise<FormState> {
+  return run(fd, async (lang) => {
+    const r = await adminFetch<{ id: number; sms_sent: boolean }>(lang, "/v1/admin/agents", {
+      method: "POST",
+      body: { name: str(fd, "name"), phone: str(fd, "phone"), email: str(fd, "email") },
+    });
+    return { data: { sms_sent: String(r.data.sms_sent) } };
+  });
+}
+
 export async function updateAdminAction(_: FormState, fd: FormData): Promise<FormState> {
   const id = Number(str(fd, "id"));
   return run(fd, async (lang) => {
